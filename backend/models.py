@@ -14,7 +14,7 @@ from sqlalchemy import (
     func,
 )
 
-from sqlalchemy.orm import mapped, mapped_column, relationship
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from database import Base
 
 
@@ -43,7 +43,7 @@ class Make(Base):
     name: Mapped[str] = mapped_column(String(100), unique=True, nullable=False)
 
     models: Mapped[list["VehicleModel"]] = relationship(back_populates="make")
-    vehicles: mapped[list["Vehicle"]] = relationship(back_populates="make")
+    vehicles: Mapped[list["Vehicle"]] = relationship(back_populates="make")
 
 
 class VehicleModel(Base):
@@ -61,8 +61,8 @@ class VehicleModel(Base):
 class ModelCode(Base):
     __tablename__ = "model_codes"
 
-    model_code_id = Mapped[int] = mapped_column(primary_key=True)
-    model_id: Mapped[int] = mapped_column(foreignKey("models.model_id"), nullable=False)
+    model_code_id: Mapped[int] = mapped_column(primary_key=True)
+    model_id: Mapped[int] = mapped_column(ForeignKey("models.model_id"), nullable=False)
     code: Mapped[str] = mapped_column(String(50), nullable=False)
 
     model: Mapped["VehicleModel"] = relationship(back_populates="model_codes")
@@ -70,7 +70,12 @@ class ModelCode(Base):
 
 
 class Fuel(Base):
-    pass
+    __tablename__ = "fuels"
+
+    fuel_id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
+
+    vehicles: Mapped[list["Vehicle"]] = relationship(back_populates="fuel")
 
 class BodyType(Base):
     pass
